@@ -1,0 +1,11 @@
+services:
+  - type: web
+    name: invoice-intelligence
+    runtime: docker
+    plan: free
+    healthCheckPath: /health
+    envVars:
+      - key: ANTHROPIC_API_KEY
+        sync: false   # optional: enables AI explanations; leave blank for rule-based ones
+      - key: INVOICE_DB
+        value: /tmp/invoice_intelligence.db   # free tier has no persistent disk; use a disk or Postgres for real use
